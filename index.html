@@ -157,8 +157,10 @@ ul,ol,dl{margin:0}
 .bar-in{max-width:var(--maxw);margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:6px var(--pad);scrollbar-width:none}
 .bar-in::-webkit-scrollbar{display:none}
 .bar a{
-  flex:none;text-decoration:none;color:rgba(241,235,221,.66);font-size:13.5px;line-height:1;
-  padding:10px 12px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .25s,border-color .25s;
+  flex:none;text-decoration:none;color:rgba(241,235,221,.72);
+  font-family:var(--display);font-size:clamp(14.5px,1.15vw,16px);line-height:1.1;
+  letter-spacing:.035em;padding:11px 14px 12px;border-bottom:2px solid transparent;
+  white-space:nowrap;transition:color .25s,border-color .25s;
 }
 .bar a:hover{color:var(--paper)}
 .bar a.active{color:var(--gold-hi);border-bottom-color:var(--gold)}
@@ -447,13 +449,13 @@ ul,ol,dl{margin:0}
 
 <nav class="bar" id="bar" aria-label="Rooms">
   <div class="bar-in">
-    <a href="#hall">Great hall</a>
-    <a href="#room-1">I · The field</a>
-    <a href="#room-2">II · The numbers</a>
-    <a href="#room-3">III · Ideas</a>
-    <a href="#room-4">IV · On the floor</a>
-    <a href="#archive">The archive</a>
-    <a href="#shop">Gift shop</a>
+    <a href="#hall">The Grand Hall</a>
+    <a href="#room-1">I · Field Notes</a>
+    <a href="#room-2">II · The Ledger</a>
+    <a href="#room-3">III · Curiosities</a>
+    <a href="#room-4">IV · The Event Floor</a>
+    <a href="#archive">The Archives</a>
+    <a href="#shop">The Museum Shop</a>
   </div>
 </nav>
 
