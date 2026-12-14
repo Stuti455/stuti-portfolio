@@ -116,7 +116,7 @@ ul,ol,dl{margin:0}
   background:linear-gradient(90deg,#3d2516,#6b442a 42%,#4a2e1c);
   transition:transform 1.4s cubic-bezier(.62,0,.28,1);will-change:transform;
   animation-duration:1.5s;animation-timing-function:cubic-bezier(.62,0,.28,1);
-  animation-delay:.9s;animation-fill-mode:forwards;
+  animation-delay:.15s;animation-fill-mode:forwards;
 }
 .door::before,.door::after{content:"";position:absolute;left:15%;right:15%;border:2px solid #29170c;box-shadow:inset 0 0 0 3px #7d5334}
 .door::before{top:18%;height:33%}
@@ -353,40 +353,6 @@ ul,ol,dl{margin:0}
   .exhibit .body,.lede,.facts li{color:#222}
 }
 
-/* Full-screen opening curtain. Original portfolio styling remains unchanged. */
-.screen-curtain{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100vh;
-  height:100svh;
-  z-index:9999;
-  pointer-events:none;
-  transform:translateY(0);
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 5%,transparent 5% 12%),
-    linear-gradient(90deg,#3c1015 0%,#76252b 18%,#54171d 36%,#812b30 52%,#54171d 72%,#76252b 88%,#351015 100%);
-  box-shadow:inset 12px 0 22px rgba(0,0,0,.3),inset -12px 0 22px rgba(0,0,0,.3);
-  animation:screenCurtainRise 1.3s cubic-bezier(.7,0,.25,1) .35s forwards;
-}
-.screen-curtain::before{
-  content:"";
-  position:absolute;
-  left:0;right:0;top:0;
-  height:12%;
-  background:repeating-linear-gradient(90deg,#9b713c 0 8px,#6d4827 8px 16px);
-  border-bottom:3px solid #c7a15e;
-  box-shadow:0 5px 12px rgba(0,0,0,.35);
-}
-/* Let the existing doors open only after the full-screen curtain has lifted. */
-.door{animation-delay:1.8s}
-@keyframes screenCurtainRise{
-  0%{transform:translateY(0)}
-  100%{transform:translateY(-105%);visibility:hidden}
-}
-@media (prefers-reduced-motion:reduce){
-  .screen-curtain{animation:none;transform:translateY(-105%);visibility:hidden}
-}
 /* Change 3: refine the entrance banner copy and make the main CTA stand out. */
 .banner .caps{
   font-size:clamp(10.5px,1.2vw,12.5px);
@@ -416,7 +382,6 @@ ul,ol,dl{margin:0}
 </style>
 </head>
 <body>
-<div class="screen-curtain" aria-hidden="true"></div>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to the rooms</a>
 
