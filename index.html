@@ -122,7 +122,7 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchM
   const follow=()=>{rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cursorRing.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;if(Math.abs(mx-rx)+Math.abs(my-ry)>.3)raf=requestAnimationFrame(follow);else raf=0};
   document.addEventListener('pointermove',move);
   document.querySelectorAll('a,button,.project,.cap,.timeline-item').forEach(el=>{
-    el.addEventListener('pointerenter',()=>{document.body.classList.add('cursor-hover');cursorRing.textContent=el.classList.contains('project')?'VIEW':''});
+    el.addEventListener('pointerenter',()=>{document.body.classList.add('cursor-hover');cursorRing.textContent=''});
     el.addEventListener('pointerleave',()=>{document.body.classList.remove('cursor-hover');cursorRing.textContent=''});
   });
   document.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-ready'));
