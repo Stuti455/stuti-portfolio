@@ -12,6 +12,20 @@
 @media(max-width:1100px){.hero{grid-template-columns:1fr;gap:45px}.portrait-wrap{justify-self:center;width:min(86%,270px);margin-bottom:30px}}
 @media(max-width:800px){.nav{height:64px}.navlinks{display:none;position:absolute;top:64px;left:0;width:100%;padding:25px 7vw;background:var(--paper);flex-direction:column;gap:22px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:140px;gap:45px}.hero:before{top:100px}.hero h1{font-size:clamp(72px,18vw,140px)}.portrait-wrap{justify-self:center;width:min(86%,270px);margin-bottom:30px}.scroll-note{display:none}section{padding:80px 7vw}.section-head{display:block}.section-head p{margin-top:22px}.project{grid-template-columns:1fr;gap:25px}.project:nth-child(even) .project-art{order:0}.project-art{min-height:250px}.about,.timeline{grid-template-columns:1fr;gap:35px}.cap-grid{grid-template-columns:repeat(2,1fr)}.cap{padding:20px;min-height:150px}.contact-bottom{align-items:start;flex-direction:column}.footer{gap:10px;flex-direction:column}}@media(max-width:480px){.hero h1{font-size:19vw}.portrait-wrap{width:min(86%,270px);max-width:270px}.cap-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:90px 1fr;gap:12px}.facts{grid-template-columns:1fr}.contact h2{font-size:19vw}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Custom cursor interaction */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button,.project,.cap,.timeline-item{cursor:none}
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+  .cursor-dot{width:7px;height:7px;background:var(--acid);transition:opacity .2s}
+  .cursor-ring{width:34px;height:34px;border:1px solid rgba(217,242,122,.8);display:flex;align-items:center;justify-content:center;color:#171815;background:transparent;font:9px 'IBM Plex Mono',monospace;letter-spacing:.04em;transition:width .25s,height .25s,background .25s,border-color .25s,opacity .2s}
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+  body.cursor-hover .cursor-ring{width:76px;height:76px;background:var(--acid);border-color:var(--acid)}
+  body.cursor-hover .cursor-dot{opacity:0}
+}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
 </style>
 </head>
 <body>
@@ -32,6 +46,21 @@
 <section class="contact" id="contact"><div class="eyebrow contact-eyebrow">Have something in mind?</div><h2>LET'S MAKE<br>IT HAPPEN<span style="color:#879d1c">.</span></h2><div class="contact-bottom"><div><div style="font-size:18px;margin-bottom:0">GET IN TOUCH</div></div><div style="display:flex;gap:25px;flex-wrap:wrap"><a href="mailto:chaudharystuti178@gmail.com">EMAIL ↗</a><a href="https://www.linkedin.com/in/stuti-chaudhary" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div></div></section>
 </main><footer class="footer"><span>STUTI CHAUDHARY · 2026</span><span>BUILT THROUGH EXPERIENCE</span><a href="#top">BACK TO TOP ↑</a></footer>
 <script>
+
+const cursorDot=document.createElement('div'),cursorRing=document.createElement('div');
+cursorDot.className='cursor-dot';cursorRing.className='cursor-ring';
+document.body.append(cursorDot,cursorRing);
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let mx=0,my=0,rx=0,ry=0,raf=0;
+  const move=e=>{mx=e.clientX;my=e.clientY;cursorDot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;if(!raf)raf=requestAnimationFrame(follow);document.body.classList.add('cursor-ready')};
+  const follow=()=>{rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cursorRing.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;if(Math.abs(mx-rx)+Math.abs(my-ry)>.3)raf=requestAnimationFrame(follow);else raf=0};
+  document.addEventListener('pointermove',move);
+  document.querySelectorAll('a,button,.project,.cap,.timeline-item').forEach(el=>{
+    el.addEventListener('pointerenter',()=>{document.body.classList.add('cursor-hover');cursorRing.textContent=el.classList.contains('project')?'VIEW':''});
+    el.addEventListener('pointerleave',()=>{document.body.classList.remove('cursor-hover');cursorRing.textContent=''});
+  });
+  document.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-ready'));
+}
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
