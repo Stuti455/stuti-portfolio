@@ -437,7 +437,7 @@ const scheduleSecret=()=>{
   secretSchedule=setTimeout(()=>{
     if(!document.hidden){revealSecret();secretShown++;}
     scheduleSecret();
-  },secretShown===0?18000+Math.random()*22000:42000+Math.random()*65000);
+  },secretShown===0?6000+Math.random()*6000:15000+Math.random()*10000);
 };
 scheduleSecret();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSecret();});
