@@ -189,9 +189,11 @@
  .timeline-detail{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.timeline-detail,.timeline-dot,.timeline-toggle,.timeline-rail span{transition:none}}
-/* Tiny hidden thank-you note */
-.secret-note{position:fixed;left:50%;bottom:28px;z-index:10001;max-width:min(88vw,420px);padding:16px 20px;background:var(--acid);color:var(--ink);font:12px 'IBM Plex Mono',monospace;line-height:1.5;box-shadow:0 12px 35px #0003;opacity:0;transform:translate(-50%,18px) rotate(-2deg);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.secret-note.show{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
+/* Random portfolio asides — little notes from behind the scenes */
+.secret-note{position:fixed;right:26px;bottom:26px;z-index:10001;width:min(340px,calc(100vw - 36px));padding:17px 20px 18px;background:var(--acid);color:var(--ink);font:12px 'IBM Plex Mono',monospace;line-height:1.55;box-shadow:0 14px 42px #0004;opacity:0;transform:translateY(16px) rotate(1.2deg);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.secret-note:before{content:'A NOTE FROM STUTI';display:block;margin-bottom:8px;font-size:8px;letter-spacing:.16em;opacity:.65}
+.secret-note.show{opacity:1;transform:translateY(0) rotate(1.2deg)}
+@media(max-width:600px){.secret-note{right:18px;bottom:18px;width:calc(100vw - 36px)}}
 
 </style>
 </head>
@@ -387,25 +389,38 @@ if(journeyItems.length){
 const secretNote=document.createElement('div');
 secretNote.className='secret-note';
 secretNote.setAttribute('role','status');
-secretNote.textContent='You found the little corner of the internet. Thanks for looking closer. — Stuti ✳';
+secretNote.setAttribute('aria-live','polite');
 document.body.appendChild(secretNote);
-let secretTimer=0,logoClicks=0,typedSecret='';
+const secretLines=[
+  'Somewhere in this portfolio, a “quick idea” has already turned into a full project.',
+  'Stuti’s favourite kind of problem? The one that starts with “wait, what if…”',
+  'Business student by degree. Professional “let me figure this out” by habit.',
+  'There is a non-zero chance that a random thought has become a research question.',
+  'A plan, a spreadsheet, three tabs of research… and suddenly it is a project.',
+  'Not all ideas make it to the portfolio. Some are still being discussed in a notes app.',
+  'Plot twist: the best part of building something is figuring out what it should be.',
+  'If curiosity were a job title, this page would need a longer introduction.',
+  'Behind every polished project: several versions that were absolutely not it.',
+  'Stuti believes “we can make this better” is both a strategy and a lifestyle.'
+];
+let secretTimer=0,secretSchedule=0,secretShown=0,lastSecret=-1;
 const revealSecret=()=>{
+  let pick=Math.floor(Math.random()*secretLines.length);
+  if(pick===lastSecret)pick=(pick+1+Math.floor(Math.random()*(secretLines.length-1)))%secretLines.length;
+  lastSecret=pick;secretNote.textContent=secretLines[pick];
   secretNote.classList.add('show');clearTimeout(secretTimer);
-  secretTimer=setTimeout(()=>secretNote.classList.remove('show'),3600);
+  secretTimer=setTimeout(()=>secretNote.classList.remove('show'),4600);
 };
-const brand=document.querySelector('.brand');
-if(brand)brand.addEventListener('click',e=>{
-  logoClicks++;
-  if(logoClicks>=5){e.preventDefault();logoClicks=0;revealSecret();}
-  setTimeout(()=>{logoClicks=0;},1800);
-});
-document.addEventListener('keydown',e=>{
-  if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-    typedSecret=(typedSecret+e.key.toLowerCase()).slice(-5);
-    if(typedSecret==='stuti'){typedSecret='';revealSecret();}
-  }
-});
+const scheduleSecret=()=>{
+  if(secretShown>=5||document.hidden)return;
+  clearTimeout(secretSchedule);
+  secretSchedule=setTimeout(()=>{
+    if(!document.hidden){revealSecret();secretShown++;}
+    scheduleSecret();
+  },secretShown===0?18000+Math.random()*22000:42000+Math.random()*65000);
+};
+scheduleSecret();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSecret();});
 
 const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
