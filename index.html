@@ -53,6 +53,45 @@
 @media(max-width:600px){.hero-name .name-line>span{transition-duration:.2s}}
 @media(prefers-reduced-motion:reduce){.hero-name,.hero-name .name-line>span,.project-art,.project-art img{transition:none!important;transform:none!important}.name-spark{display:none}}
 
+
+/* Portrait: an editorial frame with a responsive, colour-revealing lens */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portrait-wrap{isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+  .portrait-wrap::before{content:"";position:absolute;inset:-12px -12px 12px 12px;border:1px solid var(--ink);z-index:-1;transform:rotate(4deg);transition:transform .45s ease,border-color .45s ease}
+  .portrait-wrap::after{content:"STUTI / IN MOTION";position:absolute;right:-25px;top:18px;padding:9px 11px;background:var(--acid);color:var(--ink);font:9px 'IBM Plex Mono',monospace;letter-spacing:.12em;transform:translateY(8px) rotate(5deg);opacity:0;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .portrait-wrap img{transform:scale(1.001);transition:filter .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease;will-change:transform}
+  .portrait-wrap:hover::before{transform:rotate(-3deg) translate(5px,-5px);border-color:#8ba900}
+  .portrait-wrap:hover::after{opacity:1;transform:translateY(0) rotate(5deg)}
+  .portrait-wrap:hover img{filter:grayscale(0%) contrast(1.04);box-shadow:14px 16px 0 rgba(216,255,66,.75)}
+}
+/* Give every chapter a distinct, restrained interaction signature */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .section-head h2{transition:letter-spacing .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  section:hover .section-head h2{letter-spacing:-.075em;transform:translateX(5px)}
+  .about .about-copy,.about .about-facts{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .about:hover .about-copy{transform:translateY(-4px)}
+  .about:hover .about-facts{transform:translateY(4px)}
+  .cap{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s ease,color .35s ease,border-color .35s ease}
+  .cap:hover{transform:translateY(-7px) rotate(-.7deg);background:var(--acid);color:var(--ink);border-color:var(--acid)}
+  .timeline-item{transition:transform .35s cubic-bezier(.2,.8,.2,1),padding .35s ease}
+  .timeline-item:hover{transform:translateX(8px);padding-left:12px}
+  .contact a{display:inline-block;transition:transform .3s ease,color .3s ease}
+  .contact a:hover{transform:translateY(-4px) rotate(-2deg);color:var(--acid)}
+  .navlinks a{transition:color .25s ease,transform .25s ease}
+  .navlinks a:hover{transform:translateY(-2px)}
+  .availability{transition:transform .3s ease,background .3s ease}
+  .availability:hover{transform:translateY(-3px);background:var(--acid)}
+  .scroll-note:before{transform-origin:left;animation:scrollCue 2.2s ease-in-out infinite}
+  @keyframes scrollCue{0%,100%{transform:scaleX(.45)}50%{transform:scaleX(1)}}
+  .marquee:hover div{animation-duration:9s}
+  .footer a{transition:transform .25s ease,color .25s ease}
+  .footer a:hover{transform:translateY(-3px);color:#8ba900}
+}
+/* Avoid hover motion on touch devices and honour reduced-motion settings */
+@media(prefers-reduced-motion:reduce){
+  .portrait-wrap,.portrait-wrap img,.portrait-wrap::before,.portrait-wrap::after,.section-head h2,.cap,.timeline-item,.contact a,.navlinks a,.availability,.footer a{transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -88,6 +127,21 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!window.matchM
   });
   document.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-ready'));
 }
+
+
+  // Portrait tilt follows the pointer gently; the name remains the only high-energy effect.
+  const portrait=document.querySelector('.portrait-wrap');
+  if(portrait && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    portrait.addEventListener('pointermove',e=>{
+      const r=portrait.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      portrait.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg) rotate(0deg) translateY(-3px)`;
+      const img=portrait.querySelector('img');
+      img.style.transform=`scale(1.035) translate(${-x*7}px,${-y*7}px)`;
+    });
+    portrait.addEventListener('pointerleave',()=>{
+      portrait.style.transform='';const img=portrait.querySelector('img');if(img)img.style.transform='';
+    });
+  }
 
   // Let the project images breathe on hover, while keeping the hero name the playful centrepiece.
   const heroName=document.querySelector('.hero-name');
